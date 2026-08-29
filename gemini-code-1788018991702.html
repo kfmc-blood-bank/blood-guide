@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اعرف فصيلتك 🩸 | بنك الدم</title>
+    <meta name="description" content="دليل تفاعلي للتوعية بفصائل الدم والتبرع بالدم">
+    
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- إعدادات التصميم والألوان -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c', 
+                            900: '#7f1d1d',
+                        },
+                        kfmcGreen: '#0d9488'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .blood-card { transition: all 0.3s ease; }
+        .blood-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(185, 28, 28, 0.1); }
+        .blood-card.active { background-color: #b91c1c; color: white; border-color: #b91c1c; }
+        .blood-card.active p { color: #fef2f2; }
+        
+        .accordion-content { transition: max-height 0.3s ease-out, padding 0.3s ease; max-height: 0; overflow: hidden; }
+        .accordion-content.open { max-height: 240px; padding-bottom: 1rem; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- الشريط العلوي Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl text-medical-700"><i class="fa-solid fa-droplet"></i></span>
+                <span class="font-bold text-gray-900 text-lg" id="nav-title">دليل المتبرع</span>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <!-- زر تغيير اللغة -->
+                <button onclick="toggleLanguage()" class="border border-gray-200 text-gray-700 hover:bg-gray-100 font-bold text-xs px-3 py-1.5 rounded-full transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-globe text-medical-700"></i>
+                    <span id="lang-btn-text">English</span>
+                </button>
+                
+                <!-- زر مشاركة الموقع -->
+                <button onclick="shareWebsite()" class="text-medical-700 hover:text-medical-900 font-semibold text-xs md:text-sm flex items-center gap-1.5 bg-medical-50 px-3 py-1.5 rounded-full transition">
+                    <i class="fa-solid fa-share-nodes"></i> <span id="nav-share-text">شارك</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البداية واختيار الفصيلة -->
+    <main>
+        <header class="max-w-4xl mx-auto px-4 py-8 text-center">
+            <div class="inline-block bg-medical-50 text-medical-700 font-semibold px-4 py-1 rounded-full text-xs md:text-sm mb-4" id="hero-badge">
+                توعية طبية تفاعلية
+            </div>
+            <h1 class="text-2xl md:text-4xl font-bold text-gray-900 mb-3" id="hero-title">فصيلة دمك.. هويتك لإنقاذ الأرواح</h1>
+            <p class="text-gray-600 mb-8 max-w-lg mx-auto text-sm md:text-base" id="hero-desc">اختر فصيلة دمك لتتعرف على خصائصها الطبية، والفصائل التي تتوافق معها، ومدى تأثير تبرعك في إنقاذ المرضى.</p>
+
+            <!-- شبكة فصائل الدم -->
+            <div class="grid grid-cols-4 md:grid-cols-4 gap-3 md:gap-4 max-w-2xl mx-auto" id="blood-grid">
+                <!-- توليد أزرار الفصائل -->
+            </div>
+        </header>
+
+        <!-- قسم عرض معلومات الفصيلة -->
+        <section id="info-section" class="max-w-4xl mx-auto px-4 py-4 hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+                <div class="flex items-center gap-4 mb-6 border-b border-gray-100 pb-4">
+                    <div class="bg-medical-700 text-white text-3xl font-bold h-16 w-16 flex items-center justify-center rounded-xl shadow-md" id="display-type">O+</div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900" id="display-title">فصيلة O+</h2>
+                        <p class="text-gray-500 text-sm font-semibold" id="display-desc">الفصيلة الأكثر شيوعاً</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <!-- بطاقة يعطي لمَن -->
+                    <div class="bg-medical-50 rounded-xl p-4 border border-medical-100">
+                        <div class="flex items-center gap-2 mb-2 text-medical-700 font-bold text-sm md:text-base">
+                            <i class="fa-solid fa-hand-holding-medical"></i> <span id="label-can-give">يمكنه التبرع لـ (خلايا حمراء):</span>
+                        </div>
+                        <p class="text-gray-700 font-bold text-lg" id="can-give" style="direction: ltr; text-align: start;">O+, A+, B+, AB+</p>
+                    </div>
+                    <!-- بطاقة يستقبل مِن -->
+                    <div class="bg-blue-50 rounded-xl p-4 border border-blue-100">
+                        <div class="flex items-center gap-2 mb-2 text-blue-700 font-bold text-sm md:text-base">
+                            <i class="fa-solid fa-truck-medical"></i> <span id="label-can-receive">يمكنه الاستقبال من:</span>
+                        </div>
+                        <p class="text-gray-700 font-bold text-lg" id="can-receive" style="direction: ltr; text-align: start;">O+, O-</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <div class="font-bold text-gray-900 mb-1 flex items-center gap-1.5" id="label-fact-title">
+                        <span>💡</span> <span>معلومة طبية</span>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed" id="did-you-know">هنا تظهر المعلومة التثقيفية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الأسئلة الشائعة -->
+        <section class="max-w-4xl mx-auto px-4 py-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center" id="faq-section-title">الأسئلة الأكثر تكراراً</h2>
+            <div class="space-y-3" id="faq-container">
+                <!-- توليد الأسئلة -->
+            </div>
+        </section>
+
+        <!-- قسم فروع مراكز الدم -->
+        <section class="max-w-4xl mx-auto px-4 py-8 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center" id="centers-section-title">مراكز التبرع بالدم المتاحة</h2>
+            <div class="grid md:grid-cols-2 gap-4" id="centers-container">
+                <!-- توليد المراكز -->
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm border-t border-gray-800">
+        <p class="font-bold text-white mb-1" id="footer-title">قطرة دم.. حياة إنسان 🩸</p>
+        <p id="footer-sub">مشروع توعوي وتطويري - بنك الدم بمدينة الملك فهد الطبية</p>
+        <p class="text-xs mt-4 opacity-50 max-w-md mx-auto px-4" id="footer-note">تمت مراجعة المعلومات طبياً. الأهلية النهائية للتبرع يحددها طاقم بنك الدم.</p>
+    </footer>
+
+    <!-- منطق الموقع والترجمة (JavaScript) -->
+    <script>
+        // الحالة الحالية للغة
+        let currentLang = 'ar';
+        let selectedBloodType = null;
+
+        // قاموس النصوص باللغتين
+        const content = {
+            ar: {
+                dir: 'rtl',
+                langBtn: 'English',
+                navTitle: 'دليل المتبرع',
+                navShare: 'شارك الدليل',
+                heroBadge: 'توعية طبية تفاعلية',
+                heroTitle: 'فصيلة دمك.. هويتك لإنقاذ الأرواح',
+                heroDesc: 'اختر فصيلة دمك لتتعرف على خصائصها الطبية، والفصائل التي تتوافق معها، ومدى تأثير تبرعك في إنقاذ المرضى.',
+                clickHint: 'اضغط للتفاصيل',
+                labelCanGive: 'يمكنه التبرع لـ (خلايا حمراء):',
+                labelCanReceive: 'يمكنه الاستقبال من:',
+                labelFactTitle: '💡 معلومة طبية',
+                faqTitle: 'الأسئلة الأكثر تكراراً',
+                centersTitle: 'مراكز التبرع بالدم المتاحة',
+                footerTitle: 'قطرة دم.. حياة إنسان 🩸',
+                footerSub: 'مشروع توعوي وتطويري - بنك الدم بمدينة الملك فهد الطبية',
+                footerNote: 'تمت مراجعة المعلومات طبياً. الأهلية النهائية للتبرع يحددها طاقم بنك الدم.',
+                shareTitle: 'دليل المتبرع 🩸',
+                shareText: 'اكتشف فصيلة دمك، وتعرف على الفصائل التي تتوافق معها عبر هذا الدليل التفاعلي.',
+                sharePrompt: 'انسخ الرابط لمشاركته مع من تحب:',
+                bloodTypes: {
+                    "O+": { title: "المعطي الإيجابي (الأكثر شيوعاً)", give: "O+, A+, B+, AB+", receive: "O+, O-", fact: "فصيلة O+ هي الأكثر شيوعاً بنسبة تقارب 38% إلى 40%، وهي مطلوبة بشدة لدعم المرضى ذوي الفصائل الموجبة في أقسام الجراحة والطوارئ." },
+                    "O-": { title: "المعطي العام (المنقذ في الطوارئ)", give: "جميع الفصائل", receive: "O- فقط", fact: "نظراً لعدم وجود مستضدات (Antigens A/B/Rh)، يُنقل هذا الدم فوراً في حالات الحوادث الحرجة للإنقاذ السريع قبل إجراء فحص فصيلة دم المصاب." },
+                    "A+": { title: "الفصيلة الثانية انتشاراً", give: "A+, AB+", receive: "A+, A-, O+, O-", fact: "تشكل هذه الفصيلة دعامة أساسية للمخزون الاستراتيجي في بنك الدم، وتُستخدم بشكل متكرر لتعويض النزيف للمرضى المنومين." },
+                    "A-": { title: "فصيلة سالبة نادرة", give: "A+, A-, AB+, AB-", receive: "A-, O-", fact: "فصيلة نادرة نسبياً لا تتجاوز 6% من السكان. تزداد أهمية التبرع بها لدعم المرضى الذين يحملون فصائل سالبة." },
+                    "B+": { title: "فصيلة التوازن", give: "B+, AB+", receive: "B+, B-, O+, O-", fact: "أقل شيوعاً من الفصيلتين O و A، لكنها بالغة الأهمية. التبرع المستمر من أصحاب هذه الفصيلة يضمن استقرار الإمداد الطبي." },
+                    "B-": { title: "من الفصائل النادرة جداً", give: "B+, B-, AB+, AB-", receive: "B-, O-", fact: "يشكل حاملو هذه الفصيلة نسبة ضئيلة جداً (أقل من 2%). وجود متبرعين دائمين من أصحاب هذه الفصيلة يُعد أمراً حرجاً لبنك الدم." },
+                    "AB+": { title: "المستقبِل العام (الخلايا الحمراء)", give: "AB+ فقط", receive: "جميع الفصائل", fact: "المريض المُنوم الذي يحمل فصيلة AB+ يمكنه تلقي الدم من أي متبرع بأمان تام، لكنه كمتبرع (خلايا حمراء) لا يعطي إلا لنفس فصيلته." },
+                    "AB-": { title: "الفصيلة الأندر عالمياً", give: "AB+, AB-", receive: "AB-, A-, B-, O-", fact: "أندر فصيلة دم على الإطلاق (أقل من 1%). بالرغم من ندرتها كخلايا حمراء، إلا أن بلازما AB تُعد (المعطي العام) للبلازما لجميع الفصائل الأخرى." }
+                },
+                faqs: [
+                    { q: "ما هو فحص الهيموجلوبين (قوة الدم) ولماذا يُقاس قبل التبرع؟", a: "الهيموجلوبين هو البروتين الموجود في خلايا الدم الحمراء والمسؤول عن نقل الأكسجين. يتم فحصه لضمان سلامة المتبرع والتأكد من عدم وجود فقر دم. النسبة المعتمدة والمقبولة للتبرع تتراوح بين 12.5 إلى 18 (جم/ديسيلتر)." },
+                    { q: "هل التبرع بالدم مؤلم؟", a: "الألم لا يتجاوز وخزة الإبرة البسيطة وقت الإدخال، وتتم بقية عملية التبرع بسلاسة تامة في بيئة طبية مريحة وآمنة." },
+                    { q: "كم تستغرق عملية التبرع بالدم؟", a: "عملية سحب الدم (الخلايا) تستغرق من 8 إلى 12 دقيقة فقط، لكن الزيارة كاملة شاملة الفحص الطبي الدقيق والاستراحة تستغرق حوالي 30 إلى 45 دقيقة." },
+                    { q: "هل معرفتي لفصيلة دمي من هذا الموقع تعني أنني مؤهل للتبرع فوراً؟", a: "لا، هذا الدليل للتوعية فقط. الأهلية النهائية يحددها طاقم بنك الدم بعد إجراء الاستبيان الطبي وفحص نسبة الهيموجلوبين والعلامات الحيوية." },
+                    { q: "ماذا يجب أن أفعل بعد التبرع مباشرة؟", a: "يجب شرب كميات وفيرة من السوائل، تناول وجبة خفيفة، وتجنب المجهود البدني الشاق أو رفع الأوزان الثقيلة في نفس اليوم." }
+                ],
+                centers: [
+                    { title: "بنك الدم الرئيسي (KFMC)", loc: "مدينة الملك فهد الطبية - الدور الأرضي", time: "الأحد - الخميس (8:00 ص - 8:00 م)", icon: "fa-hospital", isMain: true },
+                    { title: "مركز دماؤنا صدقة", loc: "أطياف مول - الدور الأول (حي اليرموك)", time: "يومياً (5:00 م - 9:30 م)", icon: "fa-location-dot" },
+                    { title: "مركز دمي (النسيم الشرقي)", loc: "العثيم مول طريق خريص - الدور الأول", time: "يومياً (5:00 م - 9:00 م)", icon: "fa-location-dot" },
+                    { title: "مركز دمي (الربوة)", loc: "العثيم مول - الدور الثاني (حي الربوة)", time: "أوقات العمل المعتمدة للمركز", icon: "fa-location-dot" }
+                ]
+            },
+            en: {
+                dir: 'ltr',
+                langBtn: 'العربية',
+                navTitle: 'Donor Guide',
+                navShare: 'Share Guide',
+                heroBadge: 'Interactive Medical Education',
+                heroTitle: 'Your Blood Type.. Your Identity to Save Lives',
+                heroDesc: 'Select your blood type to discover its clinical characteristics, compatible types, and the impact of your donation on patients.',
+                clickHint: 'Click for details',
+                labelCanGive: 'Can donate red cells to:',
+                labelCanReceive: 'Can receive red cells from:',
+                labelFactTitle: '💡 Clinical Fact',
+                faqTitle: 'Frequently Asked Questions',
+                centersTitle: 'Available Blood Donation Centers',
+                footerTitle: 'A Drop of Blood.. A Gift of Life 🩸',
+                footerSub: 'Quality Improvement Project - Blood Bank at King Fahad Medical City',
+                footerNote: 'All information is clinically reviewed. Final eligibility is determined by the blood bank clinical team.',
+                shareTitle: 'Donor Guide 🩸',
+                shareText: 'Discover your blood type compatibility and clinical facts with this interactive guide.',
+                sharePrompt: 'Copy the link to share:',
+                bloodTypes: {
+                    "O+": { title: "Positive Universal Red Cell Donor", give: "O+, A+, B+, AB+", receive: "O+, O-", fact: "O+ is the most common blood type (approx. 38%-40%), creating high daily demand for surgical and emergency patients." },
+                    "O-": { title: "Universal Red Cell Donor (Emergency Rescuer)", give: "All Blood Types", receive: "O- Only", fact: "With no A, B, or Rh antigens, O- blood is safely transfused in critical trauma emergencies before the patient's type is known." },
+                    "A+": { title: "Second Most Common Blood Type", give: "A+, AB+", receive: "A+, A-, O+, O-", fact: "A core pillar of hospital blood reserves, frequently used for inpatient surgical procedures and medical care." },
+                    "A-": { title: "Rare Negative Blood Type", give: "A+, A-, AB+, AB-", receive: "A-, O-", fact: "A relatively rare type (approx. 6% of the population), essential for sustaining negative-type patients." },
+                    "B+": { title: "Balanced Distribution Type", give: "B+, AB+", receive: "B+, B-, O+, O-", fact: "Less common than O or A, yet vital. Regular donations ensure continuous availability for trauma and surgery." },
+                    "B-": { title: "Extremely Rare Type", give: "B+, B-, AB+, AB-", receive: "B-, O-", fact: "Carried by fewer than 2% of people. Dedicated B- donors provide critical support for specialized blood needs." },
+                    "AB+": { title: "Universal Red Cell Recipient", give: "AB+ Only", receive: "All Blood Types", fact: "An AB+ patient can safely receive red blood cells from any donor, though AB+ red cells can only be given to AB+ recipients." },
+                    "AB-": { title: "Rarest Blood Type Globally", give: "AB+, AB-", receive: "AB-, A-, B-, O-", fact: "The rarest blood type (<1%). While rare in red cells, AB plasma is the 'Universal Donor' for all other blood groups." }
+                },
+                faqs: [
+                    { q: "What is a Hemoglobin test and why is it checked prior to donation?", a: "Hemoglobin is the protein in red blood cells that carries oxygen throughout the body. It is tested to ensure donor safety and rule out anemia. The accepted clinical range for donation is 12.5 to 18.0 g/dL." },
+                    { q: "Is blood donation painful?", a: "Discomfort is limited to a brief pinch during needle insertion. The remainder of the donation is smooth, painless, and performed in a comfortable clinical setting." },
+                    { q: "How long does the donation process take?", a: "The blood draw itself takes only 8 to 12 minutes. The full appointment (including medical screening and post-donation rest) takes approximately 30 to 45 minutes." },
+                    { q: "Does knowing my blood type here mean I am instantly eligible to donate?", a: "No, this website is for health education. Final clinical eligibility is determined by the blood bank team upon completion of the medical screening questionnaire, vital signs check, and hemoglobin test." },
+                    { q: "What should I do immediately after donating?", a: "Drink plenty of fluids, have a light snack, and avoid strenuous physical exertion or heavy lifting for the rest of the day." }
+                ],
+                centers: [
+                    { title: "Main Blood Bank (KFMC)", loc: "King Fahad Medical City - Ground Floor", time: "Sun - Thu (8:00 AM - 8:00 PM)", icon: "fa-hospital", isMain: true },
+                    { title: "Dima'ona Sadaqa Center", loc: "Atyaf Mall - 1st Floor (Al Yarmouk Dist.)", time: "Daily (5:00 PM - 9:30 PM)", icon: "fa-location-dot" },
+                    { title: "Dami Center (Al Naseem)", loc: "Othaim Mall Khurais Rd - 1st Floor", time: "Daily (5:00 PM - 9:00 PM)", icon: "fa-location-dot" },
+                    { title: "Dami Center (Al Rabwah)", loc: "Othaim Mall - 2nd Floor (Al Rabwah Dist.)", time: "Approved Center Operating Hours", icon: "fa-location-dot" }
+                ]
+            }
+        };
+
+        // تبديل اللغة
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            renderApp();
+        }
+
+        // بناء الواجهة كاملة بناءً على اللغة الحالية
+        function renderApp() {
+            const t = content[currentLang];
+            
+            // ضبط الاتجاه واللغة
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = t.dir;
+
+            // النصوص العامة
+            document.getElementById('lang-btn-text').innerText = t.langBtn;
+            document.getElementById('nav-title').innerText = t.navTitle;
+            document.getElementById('nav-share-text').innerText = t.navShare;
+            document.getElementById('hero-badge').innerText = t.heroBadge;
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-desc').innerText = t.heroDesc;
+            document.getElementById('label-can-give').innerText = t.labelCanGive;
+            document.getElementById('label-can-receive').innerText = t.labelCanReceive;
+            document.getElementById('label-fact-title').innerHTML = `<span>💡</span> <span>${t.labelFactTitle}</span>`;
+            document.getElementById('faq-section-title').innerText = t.faqTitle;
+            document.getElementById('centers-section-title').innerText = t.centersTitle;
+            document.getElementById('footer-title').innerText = t.footerTitle;
+            document.getElementById('footer-sub').innerText = t.footerSub;
+            document.getElementById('footer-note').innerText = t.footerNote;
+
+            // إعادة بناء شبكة الفصائل
+            const grid = document.getElementById('blood-grid');
+            grid.innerHTML = '';
+            Object.keys(t.bloodTypes).forEach(type => {
+                const isActive = selectedBloodType === type;
+                const btn = document.createElement('button');
+                btn.className = `blood-card bg-white border border-gray-200 rounded-2xl py-4 px-2 flex flex-col items-center justify-center cursor-pointer ${isActive ? 'active' : ''}`;
+                btn.innerHTML = `
+                    <span class="text-2xl md:text-3xl font-bold text-gray-800 mb-1" style="font-family: sans-serif;">${type}</span>
+                    <p class="text-[10px] md:text-xs text-gray-500 text-center">${t.clickHint}</p>
+                `;
+                
+                btn.onclick = () => {
+                    selectedBloodType = type;
+                    document.querySelectorAll('.blood-card').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    updateInfoSection(type);
+                    
+                    const infoSection = document.getElementById('info-section');
+                    infoSection.classList.remove('hidden');
+                    infoSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                };
+                grid.appendChild(btn);
+            });
+
+            // تحديث بطاقة التفاصيل إذا كانت هناك فصيلة مختارة
+            if (selectedBloodType) {
+                updateInfoSection(selectedBloodType);
+            }
+
+            // إعادة بناء الأسئلة الشائعة
+            const faqContainer = document.getElementById('faq-container');
+            faqContainer.innerHTML = '';
+            t.faqs.forEach((item, index) => {
+                const faqEl = document.createElement('div');
+                faqEl.className = 'bg-white border border-gray-200 rounded-xl overflow-hidden';
+                faqEl.innerHTML = `
+                    <button class="w-full text-start px-5 py-4 font-bold text-gray-800 flex justify-between items-center bg-white hover:bg-gray-50 transition" onclick="toggleFaq(${index})">
+                        <span>${item.q}</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300" id="icon-${index}"></i>
+                    </button>
+                    <div class="accordion-content px-5 text-gray-600 text-sm leading-relaxed" id="content-${index}">
+                        ${item.a}
+                    </div>
+                `;
+                faqContainer.appendChild(faqEl);
+            });
+
+            // إعادة بناء مراكز التبرع
+            const centersContainer = document.getElementById('centers-container');
+            centersContainer.innerHTML = '';
+            t.centers.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition';
+                const iconBg = c.isMain ? 'bg-kfmcGreen bg-opacity-10 text-kfmcGreen' : 'bg-medical-50 text-medical-700';
+                card.innerHTML = `
+                    <div class="w-10 h-10 ${iconBg} rounded-full flex items-center justify-center mb-3">
+                        <i class="fa-solid ${c.icon} text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-base md:text-lg mb-1">${c.title}</h3>
+                    <p class="text-gray-600 text-xs md:text-sm mb-3">${c.loc}</p>
+                    <div class="text-xs text-gray-500 flex items-center gap-1.5">
+                        <i class="fa-regular fa-clock"></i> <span>${c.time}</span>
+                    </div>
+                `;
+                centersContainer.appendChild(card);
+            });
+        }
+
+        // تحديث محتوى الفصيلة المختارة
+        function updateInfoSection(type) {
+            const data = content[currentLang].bloodTypes[type];
+            document.getElementById('display-type').innerText = type;
+            document.getElementById('display-title').innerText = currentLang === 'ar' ? `فصيلة ${type}` : `Type ${type}`;
+            document.getElementById('display-desc').innerText = data.title;
+            document.getElementById('can-give').innerText = data.give;
+            document.getElementById('can-receive').innerText = data.receive;
+            document.getElementById('did-you-know').innerText = data.fact;
+        }
+
+        // تشغيل/إغلاق الأكورديون
+        function toggleFaq(index) {
+            const contentEl = document.getElementById(`content-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+            
+            if (contentEl.classList.contains('open')) {
+                contentEl.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                document.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('open'));
+                document.querySelectorAll('.fa-chevron-down').forEach(el => el.style.transform = 'rotate(0deg)');
+                
+                contentEl.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // مشاركة الرابط
+        function shareWebsite() {
+            const t = content[currentLang];
+            if (navigator.share) {
+                navigator.share({
+                    title: t.shareTitle,
+                    text: t.shareText,
+                    url: window.location.href,
+                }).catch(() => {});
+            } else {
+                prompt(t.sharePrompt, window.location.href);
+            }
+        }
+
+        // البدء بالعربية
+        renderApp();
+    </script>
+</body>
+</html>
