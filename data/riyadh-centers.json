@@ -132,12 +132,13 @@
       "public_donation_evidence": "Official KFSHRC news dated 2026-10-07 explicitly invites the public to donate at its Riyadh blood bank.",
       "address": "KFSH&RC Main Gate",
       "google_maps_url": null,
-      "phone": null,
+      "phone": "011 442 4279 / 011 442 7222",
       "hours": {
         "days": "Sunday–Thursday",
         "opens": "07:30",
         "closes": "22:00",
-        "timezone": "Asia/Riyadh"
+        "timezone": "Asia/Riyadh",
+        "source_url": "https://www.kfshrc.edu.sa/en/news/2026/10/07/11/22/kfsh-supports-national-blood-donation-campaign"
       },
       "donation_types": [],
       "eligibility": {
@@ -149,24 +150,29 @@
           "Must pass the center's medical examination"
         ],
         "source_url": "https://www.kfshrc.edu.sa/en/giving/blood-donation",
-        "note": "These are KFSH&RC-specific published requirements only; final eligibility is determined by its clinical team."
+        "note": "These are KFSH&RC-specific published requirements only; final eligibility is determined by its clinical team. Official main numbers page lists Blood Bank Center extension 27222; the blood donation page lists 011 442 4279 and 011 442 7222.",
+        "contact_numbers": [
+          "011 442 4279",
+          "011 442 7222"
+        ]
       },
       "booking": null,
       "source_urls": [
         "https://www.kfshrc.edu.sa/en/news/2026/10/07/11/22/kfsh-supports-national-blood-donation-campaign",
-        "https://www.kfshrc.edu.sa/en/giving/blood-donation"
+        "https://www.kfshrc.edu.sa/en/giving/blood-donation",
+        "https://www.kfshrc.edu.sa/en/healthcare/patients-and-visitors/hospital-main-numbers"
       ],
       "source_last_checked": "2026-11-27",
       "data_status": {
         "public_donation": "official",
-        "hours": "official_2026_news",
+        "hours": "official_2026-10-07_news",
         "address": "official_general_location",
         "maps": "not_verified",
-        "phone": "not_published",
+        "phone": "official_provider_directory",
         "eligibility": "official_center_specific",
         "donation_types": "not_published"
       },
-      "notes": "The newer official 2026-10-07 news gives closing time 22:00; an evergreen page still shows 21:00. Keep the conflict documented and reconfirm by phone before treating hours as guaranteed."
+      "notes": "Official 2026-10-07 campaign announcement confirms public donors and 07:30–22:00. Evergreen page still says 21:00; use the newer dated announcement for the current campaign period and reconfirm before visiting."
     },
     {
       "id": "mngha-kamc-riyadh",
@@ -204,6 +210,44 @@
         "donation_types": "not_published"
       },
       "notes": "Do not confuse this donor center with the wider hospital blood bank. Confirm exact donor entrance and public access by phone before first visit."
+    },
+    {
+      "id": "kfnccc-riyadh",
+      "name_ar": "مركز التبرع بالدم – مركز الملك فهد الوطني لأورام الأطفال",
+      "name_en": "King Fahad National Center for Children's Cancer Blood Donation Center",
+      "city": "Riyadh",
+      "region": "Riyadh",
+      "district": "An Narjis",
+      "provider_type": "government",
+      "public_donation_status": "official_public_invitation",
+      "public_donation_evidence": "KFSHRC official 2026-10-07 announcement states that donors can donate at the children's cancer center in north Riyadh; a separate 2026-10-15 announcement confirms the new center opening.",
+      "address": "Ground floor, rooms 71, 72 and 73, King Fahad National Center for Children's Cancer",
+      "google_maps_url": null,
+      "phone": null,
+      "hours": {
+        "days": "Not stated in the opening announcement",
+        "opens": null,
+        "closes": null,
+        "timezone": "Asia/Riyadh"
+      },
+      "donation_types": [],
+      "eligibility": null,
+      "booking": null,
+      "source_urls": [
+        "https://www.kfshrc.edu.sa/ar/news/2026/10/15/10/54/opening-of-the-new-blood-donation-center-at-kfnccc",
+        "https://www.kfshrc.edu.sa/ar/news/2026/10/07/11/22/kfsh-supports-national-blood-donation-campaign"
+      ],
+      "source_last_checked": "2026-11-27",
+      "data_status": {
+        "public_donation": "official",
+        "hours": "not_published_for_this_branch",
+        "address": "official_floor_and_room",
+        "maps": "not_verified",
+        "phone": "not_published",
+        "eligibility": "not_published_branch_specific",
+        "donation_types": "not_published"
+      },
+      "notes": "Separate branch record. Do not inherit the main KFSHRC Riyadh blood bank hours or eligibility until the center confirms that the same rules apply."
     }
   ],
   "excluded_or_pending": [
