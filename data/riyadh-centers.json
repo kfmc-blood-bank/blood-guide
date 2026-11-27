@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "directory_scope": "Riyadh city only; regional locations are kept separate until the Riyadh-city phase is complete.",
+  "last_researched": "2026-11-27",
+  "verification_policy": {
+    "public_donor_access": "Only list a location as confirmed when an official provider source explicitly identifies it as a blood donation center or invites the public to donate.",
+    "hours": "Hours are center-specific and must be taken from the latest official provider source. Conflicting sources are flagged for manual confirmation.",
+    "eligibility": "Never apply one provider's eligibility rules to another provider. Missing rules remain unpublished.",
+    "maps": "Do not generate or guess Google Maps URLs. Add only after matching the exact branch address to a verified map listing."
+  },
+  "centers": [
+    {
+      "id": "kfmc-riyadh",
+      "name_ar": "مركز التبرع بالدم – مدينة الملك فهد الطبية",
+      "name_en": "King Fahad Medical City Blood Donation Center",
+      "city": "Riyadh",
+      "region": "Riyadh",
+      "district": null,
+      "provider_type": "government",
+      "public_donation_status": "official_listing",
+      "public_donation_evidence": "Listed by Riyadh Second Health Cluster under Donation Centers.",
+      "address": "Parking building, ground floor, opposite OPD building",
+      "google_maps_url": null,
+      "phone": null,
+      "hours": {
+        "days": "Sunday–Thursday",
+        "opens": "09:00",
+        "closes": "17:00",
+        "timezone": "Asia/Riyadh"
+      },
+      "donation_types": [],
+      "eligibility": null,
+      "booking": null,
+      "source_urls": [
+        "https://www.rc2.med.sa/en/BloodDonation/Pages/DonationCenters.aspx"
+      ],
+      "source_last_checked": "2026-11-27",
+      "data_status": {
+        "public_donation": "official",
+        "hours": "official_listing_needs_phone_confirmation",
+        "address": "official_listing_partial",
+        "maps": "not_verified",
+        "phone": "not_published",
+        "eligibility": "not_published",
+        "donation_types": "not_published"
+      },
+      "notes": "Included as a public donation center based on the official cluster directory. Do not imply project affiliation with the hospital."
+    },
+    {
+      "id": "pmah-riyadh",
+      "name_ar": "مركز التبرع بالدم – مستشفى الأمير محمد بن عبدالعزيز",
+      "name_en": "Prince Mohammed Bin Abdulaziz Hospital Blood Donation Center",
+      "city": "Riyadh",
+      "region": "Riyadh",
+      "district": "Ar Rawabi",
+      "provider_type": "government",
+      "public_donation_status": "official_listing",
+      "public_donation_evidence": "Listed by Riyadh Second Health Cluster under Donation Centers.",
+      "address": "Ground floor, Outpatient Clinics Building, Laboratory and Blood Bank",
+      "google_maps_url": null,
+      "phone": null,
+      "hours": {
+        "days": "Sunday–Thursday",
+        "opens": "08:00",
+        "closes": "16:30",
+        "timezone": "Asia/Riyadh"
+      },
+      "donation_types": [],
+      "eligibility": null,
+      "booking": null,
+      "source_urls": [
+        "https://www.rc2.med.sa/en/BloodDonation/Pages/DonationCenters.aspx"
+      ],
+      "source_last_checked": "2026-11-27",
+      "data_status": {
+        "public_donation": "official",
+        "hours": "official_listing_needs_phone_confirmation",
+        "address": "official_listing_partial",
+        "maps": "not_verified",
+        "phone": "not_published",
+        "eligibility": "not_published",
+        "donation_types": "not_published"
+      },
+      "notes": "Official listing says Laboratory and Blood Bank; confirm public walk-in access and current donor entrance before publishing as visit-ready."
+    },
+    {
+      "id": "alyamamah-riyadh",
+      "name_ar": "مركز التبرع بالدم – مستشفى اليمامة",
+      "name_en": "Al Yamamah Hospital Blood Donation Center",
+      "city": "Riyadh",
+      "region": "Riyadh",
+      "district": "Al Manar",
+      "provider_type": "government",
+      "public_donation_status": "official_listing",
+      "public_donation_evidence": "Listed by Riyadh Second Health Cluster under Donation Centers.",
+      "address": "Ground floor, Outpatient Clinics Building, Laboratory and Blood Bank",
+      "google_maps_url": null,
+      "phone": null,
+      "hours": {
+        "days": "Sunday–Thursday",
+        "opens": "08:00",
+        "closes": "15:00",
+        "timezone": "Asia/Riyadh"
+      },
+      "donation_types": [],
+      "eligibility": null,
+      "booking": null,
+      "source_urls": [
+        "https://www.rc2.med.sa/en/BloodDonation/Pages/DonationCenters.aspx"
+      ],
+      "source_last_checked": "2026-11-27",
+      "data_status": {
+        "public_donation": "official",
+        "hours": "official_listing_needs_phone_confirmation",
+        "address": "official_listing_partial",
+        "maps": "not_verified",
+        "phone": "not_published",
+        "eligibility": "not_published",
+        "donation_types": "not_published"
+      },
+      "notes": "Official listing uses the wording Laboratory and Blood Bank. Confirm public donor access and entrance."
+    },
+    {
+      "id": "kfshrc-riyadh",
+      "name_ar": "مركز التبرع بالدم – مستشفى الملك فيصل التخصصي ومركز الأبحاث",
+      "name_en": "King Faisal Specialist Hospital & Research Centre Blood Donation Center",
+      "city": "Riyadh",
+      "region": "Riyadh",
+      "district": "Al Maather",
+      "provider_type": "government",
+      "public_donation_status": "official_public_invitation",
+      "public_donation_evidence": "Official KFSHRC news dated 2026-10-07 explicitly invites the public to donate at its Riyadh blood bank.",
+      "address": "KFSH&RC Main Gate",
+      "google_maps_url": null,
+      "phone": null,
+      "hours": {
+        "days": "Sunday–Thursday",
+        "opens": "07:30",
+        "closes": "22:00",
+        "timezone": "Asia/Riyadh"
+      },
+      "donation_types": [],
+      "eligibility": {
+        "rules": [
+          "Identification: National ID or Iqama",
+          "Age: more than 17 years",
+          "Weight: more than 50 kg",
+          "Hemoglobin: more than 12.5 g/dL",
+          "Must pass the center's medical examination"
+        ],
+        "source_url": "https://www.kfshrc.edu.sa/en/giving/blood-donation",
+        "note": "These are KFSH&RC-specific published requirements only; final eligibility is determined by its clinical team."
+      },
+      "booking": null,
+      "source_urls": [
+        "https://www.kfshrc.edu.sa/en/news/2026/10/07/11/22/kfsh-supports-national-blood-donation-campaign",
+        "https://www.kfshrc.edu.sa/en/giving/blood-donation"
+      ],
+      "source_last_checked": "2026-11-27",
+      "data_status": {
+        "public_donation": "official",
+        "hours": "official_2026_news",
+        "address": "official_general_location",
+        "maps": "not_verified",
+        "phone": "not_published",
+        "eligibility": "official_center_specific",
+        "donation_types": "not_published"
+      },
+      "notes": "The newer official 2026-10-07 news gives closing time 22:00; an evergreen page still shows 21:00. Keep the conflict documented and reconfirm by phone before treating hours as guaranteed."
+    },
+    {
+      "id": "mngha-kamc-riyadh",
+      "name_ar": "مركز التبرع بالدم – مدينة الملك عبدالعزيز الطبية",
+      "name_en": "King Abdulaziz Medical City Blood Donation Center",
+      "city": "Riyadh",
+      "region": "Riyadh",
+      "district": "Ar Rimayah",
+      "provider_type": "government",
+      "public_donation_status": "official_listing",
+      "public_donation_evidence": "MNGHA official Blood Donation Centers page lists Riyadh – King Abdulaziz Medical City.",
+      "address": "King Abdulaziz Medical City, Riyadh",
+      "google_maps_url": null,
+      "phone": null,
+      "hours": {
+        "days": "Sunday–Thursday",
+        "opens": "07:00",
+        "closes": "19:00",
+        "timezone": "Asia/Riyadh"
+      },
+      "donation_types": [],
+      "eligibility": null,
+      "booking": null,
+      "source_urls": [
+        "https://mngha.med.sa/arabic/medicalcities/alriyadh/medicalservices/pages/blood-donation-centers.aspx"
+      ],
+      "source_last_checked": "2026-11-27",
+      "data_status": {
+        "public_donation": "official",
+        "hours": "official_provider_page",
+        "address": "official_general_location",
+        "maps": "not_verified",
+        "phone": "not_published",
+        "eligibility": "not_published",
+        "donation_types": "not_published"
+      },
+      "notes": "Do not confuse this donor center with the wider hospital blood bank. Confirm exact donor entrance and public access by phone before first visit."
+    }
+  ],
+  "excluded_or_pending": [
+    {
+      "name": "King Saud Medical City / Riyadh Central Blood Bank",
+      "reason": "Public listings and map records are present, but the current official evidence reviewed in this pass does not conclusively distinguish the donor-facing entrance and operating schedule for each listing. Keep pending until verified with the provider."
+    },
+    {
+      "name": "Damy branches, Our Blood is Charity, private hospitals and other hospitals",
+      "reason": "Third-party directories and map listings provide leads, but each individual branch needs direct provider confirmation of active public donor intake, exact entrance, hours, and branch-specific requirements before being published as confirmed."
+    }
+  ]
+}
